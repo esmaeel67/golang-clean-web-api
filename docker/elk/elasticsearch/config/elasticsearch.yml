@@ -1,0 +1,23 @@
+cluster.name: "docker-cluster"
+network.host: 0.0.0.0
+discovery.type: single-node
+
+# Security (auto-generated on first start)
+xpack.security.enabled: true
+xpack.security.enrollment.enabled: true
+
+# TLS/SSL (auto-configured)
+xpack.security.http.ssl:
+  enabled: true
+  keystore.path: certs/http.p12
+
+xpack.security.transport.ssl:
+  enabled: true
+  verification_mode: certificate
+  keystore.path: certs/transport.p12
+  truststore.path: certs/transport.p12
+
+# Auto-generated on first start:
+# - elastic user password (printed to console)
+# - Kibana enrollment token (valid for 30 minutes)
+# - Certificates in /usr/share/elasticsearch/config/certs/

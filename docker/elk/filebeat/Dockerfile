@@ -1,0 +1,5 @@
+ARG ELASTIC_VERSION
+
+# FROM docker.elastic.co/beats/filebeat:${ELASTIC_VERSION:-9.4.0}
+
+FROM elastic/filebeat:${ELASTIC_VERSION}

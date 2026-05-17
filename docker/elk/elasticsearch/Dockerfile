@@ -1,0 +1,4 @@
+ARG ELASTIC_VERSION
+
+
+FROM elastic/elasticsearch:${ELASTIC_VERSION}

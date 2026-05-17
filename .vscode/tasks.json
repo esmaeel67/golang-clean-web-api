@@ -1,0 +1,16 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "swag",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "-c",
+        "cd src && go run github.com/swaggo/swag/cmd/swag@latest init -g cmd/main.go --parseDependency --parseInternal"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}
