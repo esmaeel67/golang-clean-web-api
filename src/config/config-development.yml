@@ -31,6 +31,9 @@ redis:
   idleCheckFrequency: 500
 jwt:
   secret: mySecretKey
+  refreshSecret: "mySecretKey"
+  accessTokenExpireDuration: 1440
+  refreshTokenExpireDuration: 2440
 password:
   minLength: 5
   maxLength: 5

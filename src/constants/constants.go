@@ -6,5 +6,17 @@ const (
 	DefaultUserName string = "admin"
 
 	// otp
-	RedisOtpDefaultKey = "otp"
+	RedisOtpDefaultKey string = "otp"
+
+	AuthorizationHeaderKey string = "Authorization"
+
+	// Claims
+	UserIdKey                string = "UserId"
+	FirstNameKey             string = "FirstName"
+	LastNameKey              string = "LastName"
+	UsernameKey              string = "Username"
+	EmailKey                 string = "Email"
+	MobileNumberKey          string = "MobileNumber"
+	RolesKey                 string = "Roles"
+	AccessTokenExpireTimeKey        = ""
 )

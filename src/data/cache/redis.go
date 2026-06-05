@@ -58,7 +58,7 @@ func Get[T any](client *redis.Client, key string) (T, error) {
 		return dest, err
 	}
 
-	err = json.Unmarshal([]byte(v), dest)
+	err = json.Unmarshal([]byte(v), &dest)
 	if err != nil {
 		return dest, err
 	}

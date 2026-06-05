@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"time"
 
+	"github.com/esmaeel67/golang-clean-web-api/constants"
 	"gorm.io/gorm"
 )
 
@@ -36,11 +37,11 @@ func (m *BaseModel) BeforeCreate(tx *gorm.DB) (err error) {
 
 func (m *BaseModel) BeforeUpdate(tx *gorm.DB) (err error) {
 
-	value := tx.Statement.Context.Value("UserId")
+	value := tx.Statement.Context.Value(constants.UserIdKey)
 	var userId = &sql.NullInt64{Valid: false}
 
 	if value != nil {
-		userId = &sql.NullInt64{Int64: value.(int64), Valid: true}
+		userId = &sql.NullInt64{Int64: int64(value.(float64)), Valid: true}
 	}
 
 	m.ModifiedAt = sql.NullTime{Time: time.Now().UTC(), Valid: true}
@@ -54,7 +55,7 @@ func (m *BaseModel) BeforeDelete(tx *gorm.DB) (err error) {
 	var userId = &sql.NullInt64{Valid: false}
 
 	if value != nil {
-		userId = &sql.NullInt64{Int64: value.(int64), Valid: true}
+		userId = &sql.NullInt64{Int64: int64(value.(float64)), Valid: true}
 	}
 
 	m.DeletedAt = sql.NullTime{Time: time.Now().UTC(), Valid: true}

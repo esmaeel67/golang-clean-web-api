@@ -7,10 +7,6 @@ definitions:
         type: integer
       success:
         type: boolean
-      validationErrors:
-        items:
-          $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_validations.ValidationError'
-        type: array
     type: object
   api_handlers.PersonData:
     properties:
@@ -31,21 +27,554 @@ definitions:
     - last_name
     - mobile_number
     type: object
-  github_com_esmaeel67_golang-clean-web-api_api_validations.ValidationError:
+  github_com_esmaeel67_golang-clean-web-api_api_dto.CityResponse:
     properties:
-      message:
+      country:
+        $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_dto.CountryResponse'
+      id:
+        type: integer
+      name:
         type: string
-      property:
+    type: object
+  github_com_esmaeel67_golang-clean-web-api_api_dto.CountryResponse:
+    properties:
+      cities:
+        items:
+          $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_dto.CityResponse'
+        type: array
+      id:
+        type: integer
+      name:
         type: string
-      tag:
+    type: object
+  github_com_esmaeel67_golang-clean-web-api_api_dto.CreateUpdateCityRequest:
+    properties:
+      countryId:
+        type: integer
+      name:
+        maxLength: 20
+        minLength: 3
         type: string
-      value:
+    required:
+    - name
+    type: object
+  github_com_esmaeel67_golang-clean-web-api_api_dto.CreateUpdateCountryRequest:
+    properties:
+      name:
+        maxLength: 20
+        minLength: 3
         type: string
+    required:
+    - name
+    type: object
+  github_com_esmaeel67_golang-clean-web-api_api_dto.FileResponse:
+    properties:
+      description:
+        type: string
+      directory:
+        type: string
+      id:
+        type: integer
+      mimeType:
+        type: string
+      name:
+        type: string
+    type: object
+  github_com_esmaeel67_golang-clean-web-api_api_dto.Filter:
+    properties:
+      filterType:
+        description: text number
+        type: string
+      from:
+        type: string
+      to:
+        type: string
+      type:
+        description: contains notContains equals
+        type: string
+    type: object
+  github_com_esmaeel67_golang-clean-web-api_api_dto.GetOtpRequest:
+    properties:
+      mobileNumber:
+        description: MobileNumber string `json:"mobileNumber" binding:"required,mobile,min:11,max:11"`
+        type: string
+    required:
+    - mobileNumber
+    type: object
+  github_com_esmaeel67_golang-clean-web-api_api_dto.LoginByUsernameRequest:
+    properties:
+      password:
+        minLength: 6
+        type: string
+      username:
+        minLength: 5
+        type: string
+    required:
+    - password
+    - username
+    type: object
+  github_com_esmaeel67_golang-clean-web-api_api_dto.PagedList-github_com_esmaeel67_golang-clean-web-api_api_dto_CityResponse:
+    properties:
+      hasNextPage:
+        type: boolean
+      hasPreviousPage:
+        type: boolean
+      items:
+        items:
+          $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_dto.CityResponse'
+        type: array
+      pageNumber:
+        type: integer
+      totalPages:
+        type: integer
+      totalRows:
+        type: integer
+    type: object
+  github_com_esmaeel67_golang-clean-web-api_api_dto.PagedList-github_com_esmaeel67_golang-clean-web-api_api_dto_CountryResponse:
+    properties:
+      hasNextPage:
+        type: boolean
+      hasPreviousPage:
+        type: boolean
+      items:
+        items:
+          $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_dto.CountryResponse'
+        type: array
+      pageNumber:
+        type: integer
+      totalPages:
+        type: integer
+      totalRows:
+        type: integer
+    type: object
+  github_com_esmaeel67_golang-clean-web-api_api_dto.PaginationInputWithFilter:
+    properties:
+      filter:
+        additionalProperties:
+          $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_dto.Filter'
+        type: object
+      pageNumber:
+        type: integer
+      pageSize:
+        type: integer
+      sort:
+        items:
+          $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_dto.Sort'
+        type: array
+    type: object
+  github_com_esmaeel67_golang-clean-web-api_api_dto.RegisterByUsernameRequest:
+    properties:
+      email:
+        minLength: 6
+        type: string
+      firstName:
+        minLength: 3
+        type: string
+      lastName:
+        minLength: 6
+        type: string
+      password:
+        minLength: 6
+        type: string
+      username:
+        minLength: 5
+        type: string
+    required:
+    - firstName
+    - lastName
+    - password
+    - username
+    type: object
+  github_com_esmaeel67_golang-clean-web-api_api_dto.RegisterLoginByMobileRequest:
+    properties:
+      mobileNumber:
+        maxLength: 11
+        minLength: 11
+        type: string
+      otp:
+        maxLength: 6
+        minLength: 6
+        type: string
+    required:
+    - mobileNumber
+    - otp
+    type: object
+  github_com_esmaeel67_golang-clean-web-api_api_dto.Sort:
+    properties:
+      col_id:
+        type: string
+      sort:
+        type: string
+    type: object
+  github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse:
+    properties:
+      error: {}
+      result: {}
+      resultCode:
+        type: integer
+      success:
+        type: boolean
     type: object
 info:
   contact: {}
 paths:
-  /health/:
+  /v1/cities:
+    post:
+      consumes:
+      - application/json
+      description: Create a new City
+      parameters:
+      - description: CreateUpdateCityRequest
+        in: body
+        name: Request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_dto.CreateUpdateCityRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+      security:
+      - AuthBearer: []
+      summary: Create a new City
+      tags:
+      - Cities
+  /v1/cities/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete a City by ID
+      parameters:
+      - description: City Id
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: City deleted successfully
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+        "404":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+      security:
+      - AuthBearer: []
+      summary: Delete a City
+      tags:
+      - Cities
+    get:
+      consumes:
+      - application/json
+      description: get City by id
+      parameters:
+      - description: City id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+      security:
+      - AuthBearer: []
+      summary: get City by id
+      tags:
+      - Cities
+    put:
+      consumes:
+      - application/json
+      description: Update an existing City
+      parameters:
+      - description: City Id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update City request
+        in: body
+        name: Request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_dto.CreateUpdateCityRequest'
+      responses:
+        "200":
+          description: City updated successfully
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+        "404":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+      security:
+      - AuthBearer: []
+      summary: Update a new City
+      tags:
+      - Cities
+  /v1/cities/get-by-filter:
+    post:
+      consumes:
+      - application/json
+      description: get Cities by filter
+      parameters:
+      - description: request
+        in: body
+        name: Request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_dto.PaginationInputWithFilter'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: City response
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+            - properties:
+                result:
+                  $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_dto.PagedList-github_com_esmaeel67_golang-clean-web-api_api_dto_CityResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+      security:
+      - AuthBearer: []
+      summary: get Cities by filter
+      tags:
+      - Cities
+  /v1/countries:
+    post:
+      consumes:
+      - application/json
+      description: Create a new country
+      parameters:
+      - description: CreateUpdateCountryRequest
+        in: body
+        name: Request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_dto.CreateUpdateCountryRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+      security:
+      - AuthBearer: []
+      summary: Create a new country
+      tags:
+      - Countries
+  /v1/countries/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete a country by ID
+      parameters:
+      - description: country Id
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: Country deleted successfully
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+        "404":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+      security:
+      - AuthBearer: []
+      summary: Delete a country
+      tags:
+      - Countries
+    get:
+      consumes:
+      - application/json
+      description: get country by id
+      parameters:
+      - description: country id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+      security:
+      - AuthBearer: []
+      summary: get country by id
+      tags:
+      - Countries
+    put:
+      consumes:
+      - application/json
+      description: Update an existing country
+      parameters:
+      - description: country Id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update country request
+        in: body
+        name: Request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_dto.CreateUpdateCountryRequest'
+      responses:
+        "200":
+          description: Country updated successfully
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+        "404":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+      security:
+      - AuthBearer: []
+      summary: Update a new country
+      tags:
+      - Countries
+  /v1/countries/get-by-filter:
+    post:
+      consumes:
+      - application/json
+      description: get countries by filter
+      parameters:
+      - description: request
+        in: body
+        name: Request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_dto.PaginationInputWithFilter'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Country response
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+            - properties:
+                result:
+                  $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_dto.PagedList-github_com_esmaeel67_golang-clean-web-api_api_dto_CountryResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+      security:
+      - AuthBearer: []
+      summary: get countries by filter
+      tags:
+      - Countries
+  /v1/files:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Upload a new file to the server
+      parameters:
+      - description: File to upload
+        in: formData
+        name: file
+        required: true
+        type: file
+      - description: File description
+        in: formData
+        name: description
+        type: string
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_dto.FileResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+      security:
+      - AuthBearer: []
+      summary: Upload a new file
+      tags:
+      - Files
+  /v1/health/:
     get:
       consumes:
       - application/json
@@ -61,7 +590,9 @@ paths:
           description: Failed
           schema:
             $ref: '#/definitions/api_handlers.GenerateBaseResponse'
-  /test/binder/body:
+      tags:
+      - health
+  /v1/test/binder/body:
     post:
       consumes:
       - application/json
@@ -87,7 +618,7 @@ paths:
       summary: BodyBinder
       tags:
       - BodyBinder
-  /test/user/{id}:
+  /v1/test/user/{id}:
     get:
       consumes:
       - application/json
@@ -111,6 +642,192 @@ paths:
             $ref: '#/definitions/api_handlers.GenerateBaseResponse'
       security:
       - AuthBearer: []
+      tags:
+      - UserById
+  /v1/users/login-by-username:
+    post:
+      consumes:
+      - application/json
+      description: login by username
+      parameters:
+      - description: LoginByUsernameRequest
+        in: body
+        name: Request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_dto.LoginByUsernameRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+            - properties:
+                result: {}
+                resultCode:
+                  type: integer
+                success:
+                  type: boolean
+              type: object
+        "400":
+          description: Validation Failed
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+        "409":
+          description: Conflict
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+            - properties:
+                error: {}
+                resultCode:
+                  type: integer
+                success:
+                  type: boolean
+              type: object
+      summary: login by username
+      tags:
+      - Users
+  /v1/users/register-by-username:
+    post:
+      consumes:
+      - application/json
+      description: register by username
+      parameters:
+      - description: RegisterUserByUsernameRequest
+        in: body
+        name: Request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_dto.RegisterByUsernameRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+            - properties:
+                result: {}
+                resultCode:
+                  type: integer
+                success:
+                  type: boolean
+              type: object
+        "400":
+          description: Validation Failed
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+        "409":
+          description: Conflict
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+            - properties:
+                error: {}
+                resultCode:
+                  type: integer
+                success:
+                  type: boolean
+              type: object
+      summary: register by username
+      tags:
+      - Users
+  /v1/users/register-login-by-mobile-number:
+    post:
+      consumes:
+      - application/json
+      description: register/login by mobileNumber
+      parameters:
+      - description: RegisterLoginByMobileRequest
+        in: body
+        name: Request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_dto.RegisterLoginByMobileRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+            - properties:
+                result: {}
+                resultCode:
+                  type: integer
+                success:
+                  type: boolean
+              type: object
+        "400":
+          description: Validation Failed
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+        "409":
+          description: Conflict
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+            - properties:
+                error: {}
+                resultCode:
+                  type: integer
+                success:
+                  type: boolean
+              type: object
+      summary: register/login by mobileNumber
+      tags:
+      - Users
+  /v1/users/send-otp:
+    post:
+      consumes:
+      - application/json
+      description: Send one-time password to user's phone number for verification
+      parameters:
+      - description: Get OTP Request
+        in: body
+        name: Request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_dto.GetOtpRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+            - properties:
+                result: {}
+                resultCode:
+                  type: integer
+                success:
+                  type: boolean
+              type: object
+        "400":
+          description: Validation Failed
+          schema:
+            $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+        "409":
+          description: Conflict
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.BaseHttpResponse'
+            - properties:
+                error: {}
+                resultCode:
+                  type: integer
+                success:
+                  type: boolean
+              type: object
+      summary: Send OTP to user
+      tags:
+      - Users
 securityDefinitions:
   AuthBearer:
     in: header

@@ -7,7 +7,7 @@
       "command": "bash",
       "args": [
         "-c",
-        "cd src && go run github.com/swaggo/swag/cmd/swag@latest init -g cmd/main.go --parseDependency --parseInternal"
+        "cd src && go run github.com/swaggo/swag/cmd/swag@latest init -g cmd/main.go --parseDependency"
       ],
       "group": "build",
       "problemMatcher": []

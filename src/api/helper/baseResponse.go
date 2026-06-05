@@ -6,7 +6,7 @@ type BaseHttpResponse struct {
 	Result           any                           `json:"result"`
 	Success          bool                          `json:"success"`
 	ResultCode       int                           `json:"resultCode"`
-	ValidationErrors *[]validation.ValidationError `json:"validationErrors"`
+	ValidationErrors *[]validation.ValidationError `json:"validationErrors" swaggerignore:"true"`
 	Error            any                           `json:"error"`
 }
 

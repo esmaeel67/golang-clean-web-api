@@ -8,7 +8,7 @@ import (
 	"github.com/esmaeel67/golang-clean-web-api/constants"
 	"github.com/esmaeel67/golang-clean-web-api/data/cache"
 	"github.com/esmaeel67/golang-clean-web-api/pkg/logging"
-	"github.com/esmaeel67/golang-clean-web-api/pkg/logging/serviceErrors"
+	"github.com/esmaeel67/golang-clean-web-api/pkg/serviceErrors"
 	"github.com/redis/go-redis/v9"
 )
 
@@ -63,17 +63,22 @@ func (otpService *OtpService) ValidateOtp(mobileNumber string, otpValue string) 
 
 	if err != nil {
 		return err
-	} else if err == nil && res.Used {
+	}
+
+	if res.Used {
 		return &serviceErrors.ServiceError{EndUserMessage: serviceErrors.OtpUsed}
-	} else if err == nil && !res.Used && res.Value != otpValue {
+	}
+
+	if !res.Used && res.Value != otpValue {
 		return &serviceErrors.ServiceError{EndUserMessage: serviceErrors.OtpInValid}
-	} else if err == nil && !res.Used && res.Value == otpValue {
+	}
+
+	if !res.Used && res.Value == otpValue {
 		res.Used = true
 		err = cache.Set[OtpDtp](otpService.redisClient, key, otpValue, otpService.cfg.Otp.ExpireTime*time.Second)
 		if err != nil {
 			return err
 		}
 	}
-
 	return nil
 }

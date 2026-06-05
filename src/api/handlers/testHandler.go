@@ -36,13 +36,13 @@ func (h *TestHandler) Users(c *gin.Context) {
 // UserById godoc
 // @Summery UserById godoc
 // @Description UserById check
-// @Tag UserById
+// @Tags UserById
 // @Accept json
 // @Produce json
 // @Param id path int true "user id"
 // @Success 200 {object} GenerateBaseResponse "Success"
 // @Failure 400 {object} GenerateBaseResponse "Failed"
-// @Router /test/user/{id} [get]
+// @Router /v1/test/user/{id} [get]
 // @Security AuthBearer
 func (h *TestHandler) UserById(c *gin.Context) {
 	id := c.Param("id")
@@ -137,7 +137,7 @@ func (h *TestHandler) UriBinder(c *gin.Context) {
 // @Param        person body PersonData true "person data id"
 // @Success      200  {object}  GenerateBaseResponse  "Success"
 // @Failure      400  {object}  GenerateBaseResponse  "Failed"
-// @Router       /test/binder/body [post]
+// @Router       /v1/test/binder/body [post]
 func (h *TestHandler) BodyBinder(c *gin.Context) {
 	p := PersonData{}
 	// c.BindJSON(&p)

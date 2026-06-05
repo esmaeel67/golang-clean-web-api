@@ -5,6 +5,7 @@ import (
 
 	"github.com/esmaeel67/golang-clean-web-api/api/helper"
 	_ "github.com/esmaeel67/golang-clean-web-api/api/helper"
+	"github.com/esmaeel67/golang-clean-web-api/constants"
 
 	"github.com/esmaeel67/golang-clean-web-api/api/middlewares"
 	"github.com/esmaeel67/golang-clean-web-api/api/routers"
@@ -27,10 +28,11 @@ func InitServer(cfg *config.Config) {
 	r := gin.New()
 	RegisterValidation()
 	r.Use(middlewares.Cors(cfg))
-	r.Use(middlewares.DefaultStructuredLogger(cfg))
-	r.Use(gin.Logger(), gin.Recovery(), middlewares.LimitByRequest() /*middlewares.TestMiddleware()*/)
 
-	RegisterRoutes(r)
+	r.Use(middlewares.DefaultStructuredLogger(cfg))
+	r.Use(gin.Logger(), gin.CustomRecovery(middlewares.ErrorHandler), middlewares.LimitByRequest() /*middlewares.TestMiddleware()*/)
+
+	RegisterRoutes(r, cfg)
 	RegisterSwagger(r, cfg)
 	r.Run(fmt.Sprintf(":%s", cfg.Server.Port))
 
@@ -46,7 +48,7 @@ func RegisterValidation() {
 
 }
 
-func RegisterRoutes(r *gin.Engine) {
+func RegisterRoutes(r *gin.Engine, cfg *config.Config) {
 
 	api := r.Group("/api")
 
@@ -56,10 +58,17 @@ func RegisterRoutes(r *gin.Engine) {
 		// 	ctx.JSON(http.StatusOK, "working!")
 		// })
 		health := v1.Group("/health")
-		testRouter := v1.Group("/test")
+		testRouter := v1.Group("/test" /*middlewares.Authentication(cfg), middlewares.Authorization([]string{constants.AdminRoleName})*/)
+		usersRouter := v1.Group("/users")
+		countryRouter := v1.Group("/countries", middlewares.Authentication(cfg), middlewares.Authorization([]string{constants.AdminRoleName}))
+		cityRouter := v1.Group("/cities", middlewares.Authentication(cfg), middlewares.Authorization([]string{constants.AdminRoleName}))
 
 		routers.Health(health)
 		routers.TestRouter(testRouter)
+		routers.UserRouters(usersRouter, cfg)
+		routers.CountryRouter(countryRouter, cfg)
+		routers.CityRouter(cityRouter, cfg)
+
 	}
 
 	v2 := api.Group("/v2")
@@ -76,7 +85,11 @@ func RegisterSwagger(r *gin.Engine, cfg *config.Config) {
 	docs.SwaggerInfo.Description = "golang web api"
 	docs.SwaggerInfo.Version = "1.0"
 	docs.SwaggerInfo.Schemes = []string{"http"}
-	docs.SwaggerInfo.BasePath = "/api/v1"
+	docs.SwaggerInfo.BasePath = "/api/"
 	docs.SwaggerInfo.Host = fmt.Sprintf("localhost:%s", cfg.Server.Port)
-	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
+	swaggerGroup := r.Group("/swagger")
+	swaggerGroup.Use(middlewares.SwaggerBasicAuth())
+	{
+		swaggerGroup.GET("/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
+	}
 }

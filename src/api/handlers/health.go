@@ -23,12 +23,12 @@ func NewHealthHandler() *HealthHandler {
 // HealthCheck godoc
 // @Summery Health godoc
 // @Description Health check
-// @Tag health
+// @Tags health
 // @Accept json
 // @Produce json
 // @Success 200 {object} GenerateBaseResponse "Success"
 // @Failure 400 {object} GenerateBaseResponse "Failed"
-// @Router /health/ [get]
+// @Router /v1/health/ [get]
 func (handler *HealthHandler) Health(c *gin.Context) {
 	c.JSON(http.StatusOK, helper.GenerateBaseResponse("Working!", true, 0))
 }
