@@ -10,11 +10,11 @@ import (
 
 func ErrorHandler(c *gin.Context, err any) {
 	if e, ok := err.(error); ok {
-		httpResponse := helper.GenerateBaseResponseWithError(nil, false, -500, e)
+		httpResponse := helper.GenerateBaseResponseWithError(nil, false, helper.CustomRecovery, e)
 		c.AbortWithStatusJSON(http.StatusInternalServerError, httpResponse)
 		return
 	}
 
-	httpResponse := helper.GenerateBaseResponseWithError(nil, false, -500, fmt.Errorf("%v", err))
+	httpResponse := helper.GenerateBaseResponseWithError(nil, false, helper.CustomRecovery, fmt.Errorf("%v", err))
 	c.AbortWithStatusJSON(http.StatusInternalServerError, httpResponse)
 }

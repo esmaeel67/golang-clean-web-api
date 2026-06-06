@@ -60,7 +60,7 @@ func Authorization(validRoles []string) gin.HandlerFunc {
 
 	return func(ctx *gin.Context) {
 		if len(ctx.Keys) == 0 {
-			ctx.AbortWithStatusJSON(http.StatusForbidden, helper.GenerateBaseResponse(nil, false, -300))
+			ctx.AbortWithStatusJSON(http.StatusForbidden, helper.GenerateBaseResponse(nil, false, helper.ForbiddenError))
 			return
 		}
 
@@ -68,7 +68,7 @@ func Authorization(validRoles []string) gin.HandlerFunc {
 		fmt.Println("rolesVal list", rolesVal)
 
 		if rolesVal == nil {
-			ctx.AbortWithStatusJSON(http.StatusForbidden, helper.GenerateBaseResponse(nil, false, -301))
+			ctx.AbortWithStatusJSON(http.StatusForbidden, helper.GenerateBaseResponse(nil, false, helper.ForbiddenError))
 			return
 		}
 
@@ -85,6 +85,6 @@ func Authorization(validRoles []string) gin.HandlerFunc {
 				return
 			}
 		}
-		ctx.AbortWithStatusJSON(http.StatusForbidden, helper.GenerateBaseResponse(nil, false, -301))
+		ctx.AbortWithStatusJSON(http.StatusForbidden, helper.GenerateBaseResponse(nil, false, helper.ForbiddenError))
 	}
 }

@@ -15,7 +15,7 @@ func LimitByRequest() gin.HandlerFunc {
 		err := tollbooth.LimitByRequest(lmt, ctx.Writer, ctx.Request)
 		if err != nil {
 			ctx.AbortWithStatusJSON(http.StatusTooManyRequests,
-				helper.GenerateBaseResponseWithError(nil, false, -100, err))
+				helper.GenerateBaseResponseWithError(nil, false, helper.LimiterError, err))
 			return
 		}
 

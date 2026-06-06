@@ -1154,7 +1154,7 @@ const docTemplate = `{
                 "error": {},
                 "result": {},
                 "resultCode": {
-                    "type": "integer"
+                    "$ref": "#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.ResultCode"
                 },
                 "success": {
                     "type": "boolean"
@@ -1466,12 +1466,37 @@ const docTemplate = `{
                 "error": {},
                 "result": {},
                 "resultCode": {
-                    "type": "integer"
+                    "$ref": "#/definitions/github_com_esmaeel67_golang-clean-web-api_api_helper.ResultCode"
                 },
                 "success": {
                     "type": "boolean"
                 }
             }
+        },
+        "github_com_esmaeel67_golang-clean-web-api_api_helper.ResultCode": {
+            "type": "integer",
+            "enum": [
+                0,
+                40001,
+                40401,
+                40301,
+                42901,
+                42902,
+                50001,
+                50002,
+                40001
+            ],
+            "x-enum-varnames": [
+                "Success",
+                "ValidationError",
+                "NotFoundError",
+                "ForbiddenError",
+                "LimiterError",
+                "OtpLimiterError",
+                "CustomRecovery",
+                "InternalError",
+                "AuthError"
+            ]
         }
     },
     "securityDefinitions": {

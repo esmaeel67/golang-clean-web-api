@@ -18,7 +18,7 @@ func OtpLimiter(cfg *config.Config) gin.HandlerFunc {
 	return func(ctx *gin.Context) {
 		limiter := limiter.GetLimiter(ctx.Request.RemoteAddr)
 		if !limiter.Allow() {
-			ctx.AbortWithStatusJSON(http.StatusTooManyRequests, helper.GenerateBaseResponseWithError(nil, false, -1, errors.New("Ip limited")))
+			ctx.AbortWithStatusJSON(http.StatusTooManyRequests, helper.GenerateBaseResponseWithError(nil, false, helper.OtpLimiterError, errors.New("Ip limited")))
 			ctx.Abort()
 			return
 		}
