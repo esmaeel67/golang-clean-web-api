@@ -62,12 +62,14 @@ func RegisterRoutes(r *gin.Engine, cfg *config.Config) {
 		usersRouter := v1.Group("/users")
 		countryRouter := v1.Group("/countries", middlewares.Authentication(cfg), middlewares.Authorization([]string{constants.AdminRoleName}))
 		cityRouter := v1.Group("/cities", middlewares.Authentication(cfg), middlewares.Authorization([]string{constants.AdminRoleName}))
+		fileRouter := v1.Group("/files", middlewares.Authentication(cfg), middlewares.Authorization([]string{constants.AdminRoleName}))
 
 		routers.Health(health)
 		routers.TestRouter(testRouter)
 		routers.UserRouters(usersRouter, cfg)
 		routers.CountryRouter(countryRouter, cfg)
 		routers.CityRouter(cityRouter, cfg)
+		routers.FilesRouter(fileRouter, cfg)
 
 	}
 

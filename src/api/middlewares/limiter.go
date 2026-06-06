@@ -9,7 +9,7 @@ import (
 )
 
 func LimitByRequest() gin.HandlerFunc {
-	lmt := tollbooth.NewLimiter(1, nil)
+	lmt := tollbooth.NewLimiter(11, nil)
 
 	return func(ctx *gin.Context) {
 		err := tollbooth.LimitByRequest(lmt, ctx.Writer, ctx.Request)

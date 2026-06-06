@@ -40,7 +40,6 @@ type CreateFileRequest struct {
 }
 
 type UpdateFileRequest struct {
-	Name        string `form:"name"`
 	Description string `form:"description"`
 }
 
