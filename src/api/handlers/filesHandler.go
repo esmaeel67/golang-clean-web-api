@@ -18,8 +18,6 @@ import (
 	"github.com/google/uuid"
 )
 
-var logger = logging.NewLogger(config.GetConfig())
-
 type FilesHandler struct {
 	fileService *services.FileService
 }

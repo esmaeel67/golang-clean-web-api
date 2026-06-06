@@ -2,7 +2,6 @@ package handlers
 
 import (
 	"net/http"
-	"strconv"
 
 	"github.com/esmaeel67/golang-clean-web-api/api/dto"
 	"github.com/esmaeel67/golang-clean-web-api/api/helper"
@@ -35,20 +34,21 @@ func NewCityHandler(cfg *config.Config) *CityHandler {
 // @Router /v1/cities [post]
 // @Security AuthBearer
 func (h *CityHandler) Create(ctx *gin.Context) {
-	req := new(dto.CreateUpdateCityRequest)
-	err := ctx.ShouldBindJSON(req)
+	Create(ctx, h.cityService.Create)
+	// req := new(dto.CreateUpdateCityRequest)
+	// err := ctx.ShouldBindJSON(req)
 
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, helper.GenerateBaseResponseWithValidationError(nil, false, 121, err))
-		return
-	}
+	// if err != nil {
+	// 	ctx.AbortWithStatusJSON(http.StatusBadRequest, helper.GenerateBaseResponseWithValidationError(nil, false, 121, err))
+	// 	return
+	// }
 
-	res, err := h.cityService.Create(ctx, req)
-	if err != nil {
-		ctx.AbortWithStatusJSON(helper.TranslateErrorToStatusCode(err), helper.GenerateBaseResponseWithError(nil, false, 121, err))
-		return
-	}
-	ctx.JSON(http.StatusCreated, helper.GenerateBaseResponse(res, true, 0))
+	// res, err := h.cityService.Create(ctx, req)
+	// if err != nil {
+	// 	ctx.AbortWithStatusJSON(helper.TranslateErrorToStatusCode(err), helper.GenerateBaseResponseWithError(nil, false, 121, err))
+	// 	return
+	// }
+	// ctx.JSON(http.StatusCreated, helper.GenerateBaseResponse(res, true, 0))
 }
 
 // update
@@ -65,22 +65,23 @@ func (h *CityHandler) Create(ctx *gin.Context) {
 // @Router /v1/cities/{id} [put]
 // @Security AuthBearer
 func (h *CityHandler) Update(ctx *gin.Context) {
-	id, _ := strconv.Atoi(ctx.Params.ByName("id"))
+	// id, _ := strconv.Atoi(ctx.Params.ByName("id"))
+	Update(ctx, h.cityService.Update)
 
-	req := new(dto.CreateUpdateCityRequest)
-	err := ctx.ShouldBindJSON(&req)
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, helper.GenerateBaseResponseWithValidationError(nil, false, -1, err))
-		return
-	}
+	// req := new(dto.CreateUpdateCityRequest)
+	// err := ctx.ShouldBindJSON(&req)
+	// if err != nil {
+	// 	ctx.AbortWithStatusJSON(http.StatusBadRequest, helper.GenerateBaseResponseWithValidationError(nil, false, -1, err))
+	// 	return
+	// }
 
-	res, err := h.cityService.Update(ctx, id, req)
-	if err != nil {
-		ctx.AbortWithStatusJSON(helper.TranslateErrorToStatusCode(err), helper.GenerateBaseResponseWithError(nil, false, -1, err))
-		return
-	}
+	// res, err := h.cityService.Update(ctx, id, req)
+	// if err != nil {
+	// 	ctx.AbortWithStatusJSON(helper.TranslateErrorToStatusCode(err), helper.GenerateBaseResponseWithError(nil, false, -1, err))
+	// 	return
+	// }
 
-	ctx.JSON(http.StatusOK, helper.GenerateBaseResponse(res, true, 0))
+	// ctx.JSON(http.StatusOK, helper.GenerateBaseResponse(res, true, 0))
 }
 
 // Delete
@@ -96,21 +97,22 @@ func (h *CityHandler) Update(ctx *gin.Context) {
 // @Router /v1/cities/{id} [delete]
 // @Security AuthBearer
 func (h *CityHandler) Delete(ctx *gin.Context) {
-	id, _ := strconv.Atoi(ctx.Params.ByName("id"))
+	Delete(ctx, h.cityService.Delete)
+	// id, _ := strconv.Atoi(ctx.Params.ByName("id"))
 
-	if id == 0 {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, helper.GenerateBaseResponse(nil, false, -1))
-		return
-	}
+	// if id == 0 {
+	// 	ctx.AbortWithStatusJSON(http.StatusBadRequest, helper.GenerateBaseResponse(nil, false, -1))
+	// 	return
+	// }
 
-	err := h.cityService.Delete(ctx, id)
+	// err := h.cityService.Delete(ctx, id)
 
-	if err != nil {
-		ctx.AbortWithStatusJSON(helper.TranslateErrorToStatusCode(err), helper.GenerateBaseResponseWithError(nil, false, -1, err))
-		return
-	}
+	// if err != nil {
+	// 	ctx.AbortWithStatusJSON(helper.TranslateErrorToStatusCode(err), helper.GenerateBaseResponseWithError(nil, false, -1, err))
+	// 	return
+	// }
 
-	ctx.JSON(http.StatusAccepted, helper.GenerateBaseResponse(nil, true, 0))
+	// ctx.JSON(http.StatusAccepted, helper.GenerateBaseResponse(nil, true, 0))
 }
 
 // GetById godoc
@@ -126,17 +128,18 @@ func (h *CityHandler) Delete(ctx *gin.Context) {
 // @Router /v1/cities/{id} [get]
 // @Security AuthBearer
 func (h *CityHandler) GetById(ctx *gin.Context) {
-	id, _ := strconv.Atoi(ctx.Params.ByName("id"))
-	if id == 0 {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, helper.GenerateBaseResponse(nil, false, -1))
-		return
-	}
-	dto, err := h.cityService.GetById(ctx, id)
-	if err != nil {
-		ctx.AbortWithStatusJSON(helper.TranslateErrorToStatusCode(err), helper.GenerateBaseResponseWithError(nil, false, -1, err))
-		return
-	}
-	ctx.JSON(http.StatusOK, helper.GenerateBaseResponse(dto, true, 0))
+	GetById(ctx, h.cityService.GetById)
+	// id, _ := strconv.Atoi(ctx.Params.ByName("id"))
+	// if id == 0 {
+	// 	ctx.AbortWithStatusJSON(http.StatusBadRequest, helper.GenerateBaseResponse(nil, false, -1))
+	// 	return
+	// }
+	// dto, err := h.cityService.GetById(ctx, id)
+	// if err != nil {
+	// 	ctx.AbortWithStatusJSON(helper.TranslateErrorToStatusCode(err), helper.GenerateBaseResponseWithError(nil, false, -1, err))
+	// 	return
+	// }
+	// ctx.JSON(http.StatusOK, helper.GenerateBaseResponse(dto, true, 0))
 }
 
 // Get by filter
