@@ -11,5 +11,8 @@ func FilesRouter(router *gin.RouterGroup, cfg *config.Config) {
 	handler := handlers.NewFilesHandler(cfg)
 
 	router.POST("/", handler.Create)
+	router.PUT("/:id", handler.Update)
+	router.DELETE("/:id", handler.Delete)
+	router.GET("/:id", handler.GetById)
 
 }
