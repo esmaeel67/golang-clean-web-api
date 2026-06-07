@@ -6,6 +6,7 @@ import (
 	"github.com/esmaeel67/golang-clean-web-api/api/helper"
 	_ "github.com/esmaeel67/golang-clean-web-api/api/helper"
 	"github.com/esmaeel67/golang-clean-web-api/constants"
+	"github.com/esmaeel67/golang-clean-web-api/pkg/logging"
 
 	"github.com/esmaeel67/golang-clean-web-api/api/middlewares"
 	"github.com/esmaeel67/golang-clean-web-api/api/routers"
@@ -24,6 +25,8 @@ type (
 	ValidationError      = validations.ValidationError
 )
 
+var logger = logging.NewLogger(config.GetConfig())
+
 func InitServer(cfg *config.Config) {
 	r := gin.New()
 	RegisterValidation()
@@ -34,7 +37,10 @@ func InitServer(cfg *config.Config) {
 
 	RegisterRoutes(r, cfg)
 	RegisterSwagger(r, cfg)
-	r.Run(fmt.Sprintf(":%s", cfg.Server.Port))
+	err := r.Run(fmt.Sprintf(":%s", cfg.Server.Port))
+	if err != nil {
+		logger.Error(logging.General, logging.Startup, err.Error(), nil)
+	}
 
 }
 
@@ -42,8 +48,15 @@ func RegisterValidation() {
 
 	val, ok := binding.Validator.Engine().(*validator.Validate)
 	if ok {
-		val.RegisterValidation("mobile", validations.IranianMobileNumberValidator, true)
-		val.RegisterValidation("password", validations.PasswordValidator, true)
+		err := val.RegisterValidation("mobile", validations.IranianMobileNumberValidator, true)
+		if err != nil {
+			logger.Error(logging.Validation, logging.Startup, err.Error(), nil)
+		}
+
+		err = val.RegisterValidation("password", validations.PasswordValidator, true)
+		if err != nil {
+			logger.Error(logging.Validation, logging.Startup, err.Error(), nil)
+		}
 	}
 
 }
@@ -64,13 +77,18 @@ func RegisterRoutes(r *gin.Engine, cfg *config.Config) {
 		cityRouter := v1.Group("/cities", middlewares.Authentication(cfg), middlewares.Authorization([]string{constants.AdminRoleName}))
 		fileRouter := v1.Group("/files", middlewares.Authentication(cfg), middlewares.Authorization([]string{constants.AdminRoleName}))
 
+		// Property
+		properties := v1.Group("/properties", middlewares.Authentication(cfg), middlewares.Authorization([]string{constants.AdminRoleName}))
+		propertyCategories := v1.Group("/property-categories", middlewares.Authentication(cfg), middlewares.Authorization([]string{constants.AdminRoleName}))
+
 		routers.Health(health)
 		routers.TestRouter(testRouter)
 		routers.UserRouters(usersRouter, cfg)
 		routers.CountryRouter(countryRouter, cfg)
 		routers.CityRouter(cityRouter, cfg)
 		routers.FilesRouter(fileRouter, cfg)
-
+		routers.PropertyCategoryRouter(propertyCategories, cfg)
+		routers.PropertyRouter(properties, cfg)
 	}
 
 	v2 := api.Group("/v2")
